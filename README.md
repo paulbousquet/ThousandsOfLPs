@@ -4,7 +4,7 @@ Python replication of Figure 1 in
 
 > Oyegoke, Joseph, and Tim Willems (2026). "We just ran thousands of local projections: here is what we learned about monetary policy." Bank of England Staff Working Paper No. 1,218, December. [PDF](https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2026/ran-thousands-of-local-projections-what-we-learned-about-monetary-policy.pdf)
 
-![](output/figure1.png)
+![](output/comparison.png)
 
 ```
 pip install -r requirements.txt
@@ -16,18 +16,16 @@ python figure1.py      # writes output/figure1.{pdf,png} and output/irf_bands.cs
 
 ## Differences from the paper
 
-We compare our medians with the paper's plotted medians, read from the vector graphics in its PDF. The RMSE over h = 0–24 is:
+The paper's values in the figure are traced from the vector graphics in its PDF. The RMSE over h = 0–24 is reported below as a percent of the paper's peak median response:
 
-- PCE: 0.039
-- GDP: 0.037
-- unemployment: 0.017
-- fed funds rate: 0.006
+| | Median | 5th–95th | 1st–99th |
+|---|---|---|---|
+| PCE | 9% | 10% | 11% |
+| GDP | 4% | 4% | 6% |
+| Unemployment | 3% | 4% | 6% |
+| Fed funds rate | 2% | 4% | 6% |
 
-Our responses are slightly stronger, mostly at long horizons:
-
-- PCE is up to 0.07 pp lower from h = 14.
-- GDP is up to 0.07 pp lower at h = 15–22, and up to 0.05 pp lower before that.
-- Unemployment is up to 0.04 pp higher from h = 20.
+The replicated responses are slightly stronger at long horizons. For PCE this moves the trough from h = 12 to h = 17. The paper's median is −0.42% at both horizons, ours is −0.44% and −0.46%.
 
 Likely sources:
 
