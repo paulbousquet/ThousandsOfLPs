@@ -1,0 +1,5 @@
+raw/
+data/
+output/*
+!output/figure1.png
+__pycache__/
