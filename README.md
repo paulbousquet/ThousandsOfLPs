@@ -12,7 +12,7 @@ python build_data.py   # writes data/monthly.csv
 python figure1.py      # writes output/figure1.{pdf,png} and output/irf_bands.csv
 ```
 
-`build_data.py` reads every series from its source URL (FRED, FRBSF, Wu–Xia, Federal Reserve Board, Yahoo). The exception is the S&P Global monthly GDP index, because spglobal.com refuses scripted downloads. Save [the file](https://www.spglobal.com/content/dam/spglobal/mi/en/documents/products/MI_0926_SEPT_US-Monthly-GDP-History-Data.xlsx) to `raw/` by hand.
+`build_data.py` reads every series from its source URL (FRED, S&P Global, FRBSF, Wu–Xia, Federal Reserve Board, Yahoo). spglobal.com blocks clients that don't look like a browser, so the S&P Global file is fetched with [`curl_cffi`](https://github.com/lexiforest/curl_cffi). This non-standard package mimics Chrome's TLS handshake (Chrome itself isn't needed) and is in `requirements.txt`.
 
 
 ## Likely sources

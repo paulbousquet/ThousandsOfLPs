@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from curl_cffi import requests as curl_requests
 
 ROOT = Path(__file__).resolve().parent
 START, END = "1992-01", "2025-12"
@@ -25,14 +26,10 @@ def fred(code):
 
 
 def sp_gdp():
-    # spglobal.com answers scripted requests with 403; if so, download the file by hand into raw/
-    try:
-        src = io.BytesIO(urllib.request.urlopen(urllib.request.Request(SP_GDP, headers=UA), timeout=60).read())
-    except Exception:
-        src = ROOT / "raw" / SP_GDP.rsplit("/", 1)[1]
-        if not src.exists():
-            raise SystemExit(f"Download {SP_GDP}\ninto {src}")
-    df = pd.read_excel(src, "Data", header=None, skiprows=1).iloc[:, [0, 2]].dropna()
+    # spglobal.com's CDN rejects non-browser TLS handshakes; curl_cffi presents Chrome's
+    r = curl_requests.get(SP_GDP, impersonate="chrome", timeout=60)
+    r.raise_for_status()
+    df = pd.read_excel(io.BytesIO(r.content), "Data", header=None, skiprows=1).iloc[:, [0, 2]].dropna()
     df["date"] = pd.to_datetime(df[0].str.replace(" - ", " ").str[:8], format="%Y %b", errors="coerce")
     df = df.dropna(subset=["date"])
     s = pd.Series(df[2].astype(float).values, index=pd.PeriodIndex(df["date"], freq="M"))
